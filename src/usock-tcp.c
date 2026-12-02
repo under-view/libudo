@@ -74,31 +74,10 @@ struct udo_usock_tcp
  * Start of global to C source functions *
  *****************************************/
 
-static int
-p_set_sock_opts (struct udo_usock_tcp *usock,
-                 const int sock_fd)
-{
-	int err = -1;
-
-	const int enable = 1;
-
-	err = setsockopt(sock_fd, SOL_SOCKET, SO_REUSEADDR, &enable, sizeof(int));
-	if (err == -1) {
-		udo_log_set_error(usock, errno, "setsockopt: %s", strerror(errno));
-		close(sock_fd);
-		return -1;
-	}
-
-	return 0;
-}
-
-
 static struct udo_usock_tcp *
 p_create_sock (struct udo_usock_tcp *p_sock,
                const void *p_usock_info)
 {
-	int err = -1;
-
 	struct udo_usock_tcp *usock = p_sock;
 
 	const struct udo_usock_tcp_create_info
@@ -126,13 +105,6 @@ p_create_sock (struct udo_usock_tcp *p_sock,
 	usock->fd = socket(AF_UNIX, SOCK_STREAM, 0);
 	if (usock->fd == -1) {
 		udo_log_error("socket: %s\n", strerror(errno));
-		udo_usock_tcp_destroy(usock);
-		return NULL;
-	}
-
-	err = p_set_sock_opts(usock, usock->fd);
-	if (err == -1) {
-		udo_log_error("%s\n", udo_log_get_error(usock));
 		udo_usock_tcp_destroy(usock);
 		return NULL;
 	}
