@@ -81,20 +81,11 @@ struct udo_usock_udp_create_info
 static int
 p_create_sock_fd (struct udo_usock_udp *usock)
 {
-	const int enable = 1;
-
-	int sock_fd = -1, err = -1;
+	int sock_fd = -1;
 
 	sock_fd = socket(AF_UNIX, SOCK_DGRAM, 0);
 	if (sock_fd == -1) {
 		udo_log_set_error(usock, errno, "socket: %s", strerror(errno));
-		close(sock_fd);
-		return -1;
-	}
-
-	err = setsockopt(sock_fd, SOL_SOCKET, SO_REUSEADDR, &enable, sizeof(int));
-	if (err == -1) {
-		udo_log_set_error(usock, errno, "setsockopt: %s", strerror(errno));
 		close(sock_fd);
 		return -1;
 	}
