@@ -279,7 +279,7 @@ udo_usock_udp_destroy (struct udo_usock_udp *usock)
 		return;
 
 	close(usock->fd);
-	remove(usock->addr.sun_path);
+	unlink(usock->addr.sun_path);
 
 	if (usock->free) {
 		free(usock);
