@@ -78,22 +78,6 @@ struct udo_usock_udp_create_info
 };
 
 
-static int
-p_create_sock_fd (struct udo_usock_udp *usock)
-{
-	int sock_fd = -1;
-
-	sock_fd = socket(AF_UNIX, SOCK_DGRAM, 0);
-	if (sock_fd == -1) {
-		udo_log_set_error(usock, errno, "socket: %s", strerror(errno));
-		close(sock_fd);
-		return -1;
-	}
-
-	return sock_fd;
-}
-
-
 static struct udo_usock_udp *
 p_create_usock (struct udo_usock_udp *p_usock,
                 const void UDO_UNUSED *p_usock_info)
@@ -110,9 +94,9 @@ p_create_usock (struct udo_usock_udp *p_usock,
 		usock->free = true;
 	}
 
-	usock->fd = p_create_sock_fd(usock);
+	usock->fd = socket(AF_UNIX, SOCK_DGRAM, 0);
 	if (usock->fd == -1) {
-		udo_log_error("%s\n", udo_log_get_error(usock));
+		udo_log_error("socket: %s", strerror(errno));
 		udo_usock_udp_destroy(usock);
 		return NULL;
 	}
