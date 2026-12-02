@@ -58,6 +58,7 @@ udo_usock_tcp (private)
 	.. c:member::
 		struct udo_log_error_struct err;
 		uint8_t                     free;
+		uint8_t                     server;
 		int                         fd;
 		struct sockaddr_un          addr;
 
@@ -70,6 +71,13 @@ udo_usock_tcp (private)
 		| If structure allocated with `calloc(3)`_ member will be
 		| set to true. So that the api knows to call `free(3)`_ when
 		| destroying the context.
+
+	:c:member:`server`
+		| Boolean used during destruction of unix domain socket.
+		| That only lets the unix domain socket server delete the
+		| unix domain socket file. This ensures if a client disconnects
+		| the unix file doesn't get removed. Preventing future clients
+		| from connecting or reconnecting.
 
 	:c:member:`fd`
 		| File descriptor to the open TCP unix domain socket.
