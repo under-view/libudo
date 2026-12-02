@@ -45,20 +45,26 @@
 /*
  * @brief Structure defining UDO Unix Socket TCP context.
  *
- * @member err  - Stores information about the error that occured
- *                for the given context and may later be retrieved
- *                by caller.
- * @member free - If structure allocated with calloc(3) member will be
- *                set to true. So that the api knows to call free(3) when
- *                destroying the context.
- * @member fd   - File descriptor to the open TCP unix domain socket.
- * @member addr - Stores byte information about the TCP unix domain socket
- *                context. Is used for client connect(2) and server accept(2).
+ * @member err    - Stores information about the error that occured
+ *                  for the given context and may later be retrieved
+ *                  by caller.
+ * @member free   - If structure allocated with calloc(3) member will be
+ *                  set to true. So that the api knows to call free(3) when
+ *                  destroying the context.
+ * @member server - Boolean used during destruction of unix domain socket.
+ *                  That only lets the unix domain socket server delete the
+ *                  unix domain socket file. This ensures if a client disconnects
+ *                  the unix file doesn't get removed. Preventing future clients
+ *                  from connecting or reconnecting.
+ * @member fd     - File descriptor to the open TCP unix domain socket.
+ * @member addr   - Stores byte information about the TCP unix domain socket
+ *                  context. Is used for client connect(2) and server accept(2).
  */
 struct udo_usock_tcp
 {
 	struct udo_log_error_struct err;
 	uint8_t                     free;
+	uint8_t                     server;
 	int                         fd;
 	struct sockaddr_un          addr;
 };
@@ -167,6 +173,8 @@ udo_usock_tcp_server_create (struct udo_usock_tcp *p_sock,
 		udo_log_error("bind: %s\n", strerror(errno));
 		return NULL;
 	}
+
+	usock->server = 1;
 
 	err = listen(usock->fd, usock_info->connections);
 	if (err == -1) {
@@ -321,7 +329,9 @@ udo_usock_tcp_destroy (struct udo_usock_tcp *usock)
 		return;
 
 	close(usock->fd);
-	remove(usock->addr.sun_path);
+
+	if (usock->server)
+		unlink(usock->addr.sun_path);
 
 	if (usock->free) {
 		free(usock);
