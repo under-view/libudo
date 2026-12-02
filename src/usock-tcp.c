@@ -191,10 +191,10 @@ int
 udo_usock_tcp_server_accept (struct udo_usock_tcp *usock,
                              struct sockaddr_un *p_addr)
 {
+	int client_sock = -1;
+
 	struct sockaddr_un inaddr;
 	struct sockaddr_un *addr = NULL;
-
-	int client_sock = -1, err = -1, enabled = 1;
 
 	socklen_t len = sizeof(struct sockaddr_un);
 
@@ -205,13 +205,6 @@ udo_usock_tcp_server_accept (struct udo_usock_tcp *usock,
 	client_sock = accept(usock->fd, (struct sockaddr*)addr, &len);
 	if (client_sock == -1) {
 		udo_log_set_error(usock, errno, "accept: %s", strerror(errno));
-		return -1;
-	}
-
-	err = setsockopt(client_sock, SOL_SOCKET, SO_KEEPALIVE, &enabled, sizeof(int));
-	if (err == -1) {
-		udo_log_set_error(usock, errno, "accept: %s", strerror(errno));
-		close(client_sock);
 		return -1;
 	}
 
