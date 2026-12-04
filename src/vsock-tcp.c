@@ -366,6 +366,16 @@ udo_vsock_tcp_destroy (struct udo_vsock_tcp *vsock)
  * Start of non struct udo_vsock_tcp param functions *
  *****************************************************/
 
+UDO_STATIC_INLINE
+uint8_t
+p_check_errno (void)
+{
+	return errno == EINTR  || \
+	       errno == EAGAIN || \
+	       errno == EWOULDBLOCK;
+}
+
+
 int
 udo_vsock_tcp_get_sizeof (void)
 {
@@ -398,11 +408,13 @@ udo_vsock_tcp_recv_data (const int sock_fd,
 	}
 
 	ret = recv(sock_fd, data, size, flags);
-	if (errno == EINTR || errno == EAGAIN) {
-		return -errno;
-	} else if (ret == -1) {
-		udo_log_error("recv: %s\n", strerror(errno));
-		return -1;
+	if (ret == -1) {
+		if (p_check_errno()) {
+			return -errno;
+		} else {
+			udo_log_error("recv: %s\n", strerror(errno));
+			return -1;
+		}
 	}
 
 	return ret;
@@ -427,11 +439,13 @@ udo_vsock_tcp_send_data (const int sock_fd,
 	}
 
 	ret = send(sock_fd, data, size, flags);
-	if (errno == EINTR || errno == EAGAIN) {
-		return -errno;
-	} else if (ret == -1) {
-		udo_log_error("send: %s\n", strerror(errno));
-		return -1;
+	if (ret == -1) {
+		if (p_check_errno()) {
+			return -errno;
+		} else {
+			udo_log_error("send: %s\n", strerror(errno));
+			return -1;
+		}
 	}
 
 	return ret;
