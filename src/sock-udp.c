@@ -407,15 +407,25 @@ udo_sock_udp_destroy (struct udo_sock_udp *sock)
  * Start of non struct udo_sock_udp param functions *
  ****************************************************/
 
+/* Used to verify data was received */
+#define VERIFIER 0xFA4C62B5
+
+UDO_STATIC_INLINE
+uint8_t
+p_check_errno (void)
+{
+	return errno == EINTR  || \
+	       errno == EAGAIN || \
+	       errno == EWOULDBLOCK;
+}
+
+
 int
 udo_sock_udp_get_sizeof (void)
 {
 	return sizeof(struct udo_sock_udp);
 }
 
-
-/* Used to verify data was received */
-#define VERIFIER 0xFA4C62B5
 
 ssize_t
 udo_sock_udp_recv_data (const int sock_fd,
@@ -443,20 +453,24 @@ udo_sock_udp_recv_data (const int sock_fd,
 
 	ret = recvfrom(sock_fd, data, size, flags,
 	               (struct sockaddr*) addr, &len);
-	if (errno == EINTR || errno == EAGAIN) {
-		return -errno;
-	} else if (ret == -1) {
-		udo_log_error("recvfrom: %s\n", strerror(errno));
-		return -1;
+	if (ret == -1) {
+		if (p_check_errno()) {
+			return -errno;
+		} else {
+			udo_log_error("recvfrom: %s\n", strerror(errno));
+			return -1;
+		}
 	}
 
 	err = sendto(sock_fd, &received_data, sizeof(received_data),
 	             flags, (struct sockaddr*) addr, len);
-	if (errno == EINTR || errno == EAGAIN) {
-		return -errno;
-	} else if (err == -1) {
-		udo_log_error("sendto: %s\n", strerror(errno));
-		return -1;
+	if (err == -1) {
+		if (p_check_errno()) {
+			return -errno;
+		} else {
+			udo_log_error("sendto: %s\n", strerror(errno));
+			return -1;
+		}
 	}
 
 	return ret;
@@ -489,20 +503,24 @@ udo_sock_udp_send_data (const int sock_fd,
 
 	ret = sendto(sock_fd, data, size, flags,
 	             (const struct sockaddr*) addr, len);
-	if (errno == EINTR || errno == EAGAIN) {
-		return -errno;
-	} else if (ret == -1) {
-		udo_log_error("sendto: %s\n", strerror(errno));
-		return -1;
+	if (ret == -1) {
+		if (p_check_errno()) {
+			return -errno;
+		} else {
+			udo_log_error("sendto: %s\n", strerror(errno));
+			return -1;
+		}
 	}
 
 	err = recvfrom(sock_fd, &received_data, sizeof(received_data),
 	               flags, (struct sockaddr*) addr, &len);
-	if (errno == EINTR || errno == EAGAIN) {
-		return -errno;
-	} else if (err == -1) {
-		udo_log_error("recvfrom: %s\n", strerror(errno));
-		return -1;
+	if (err == -1) {
+		if (p_check_errno()) {
+			return -errno;
+		} else {
+			udo_log_error("recvfrom: %s\n", strerror(errno));
+			return -1;
+		}
 	}
 
 	if (received_data != VERIFIER) {
