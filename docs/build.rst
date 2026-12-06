@@ -19,10 +19,26 @@ Yocto Project SDK
 	$ git clone https://github.com/under-view/ubuild-docker-images.git
 
 	$ docker build --no-cache \
-               --tag "myimage:latest" \
+               --tag "yp-ubuntu-24:latest" \
                --build-arg "HOST_UID=$(id -u)" \
                --build-arg "HOST_GID=$(id -g)" \
                $(pwd)/containers/yocto-project/ubuntu-24.04
+
+**Enter Docker Container**
+
+.. code-block:: bash
+
+	$ echo > enter-container.sh <<EOF
+	#!/bin/bash
+
+	export DOCKER_IMAGE_NAME="yp-ubuntu-24:latest"
+	export WORKSPACE="$(pwd)/udoo-bolt"
+	mkdir -p $WORKSPACE
+	docker compose -f ubuild-docker-images/composes/default-compose.yaml run --rm development
+	EOF
+
+	$ chmod +x enter-container.sh
+	$ ./enter-container.sh
 
 **Setting up environment in container**
 
