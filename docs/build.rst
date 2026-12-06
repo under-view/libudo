@@ -8,29 +8,44 @@ Dependencies
 
 For better dependency version control underview builds all packages required from source.
 
-=======================
-Underview Build Depends
-=======================
-
-See `ubuild-depends (dependencies)`_ to get going. For this repo
-you only need the system dependencies.
-
-.. code-block::
-
-	$ git clone https://github.com/under-view/ubuild-depends.git
-	$ source setenvars.sh
-
 =================
 Yocto Project SDK
 =================
 
-Download SDK from `ubuild-depends (releases)`_
+**Creating Docker Container**
 
 .. code-block::
 
-	$ ./x86_64-0.1.0-underview.sh
-	sdk # Folder to place libs
-	$ source environment-setup-zen1-underview-linux
+	$ git clone https://github.com/under-view/ubuild-docker-images.git
+
+	$ docker build --no-cache \
+               --tag "myimage:latest" \
+               --build-arg "HOST_UID=$(id -u)" \
+               --build-arg "HOST_GID=$(id -g)" \
+               $(pwd)/containers/yocto-project/ubuntu-24.04
+
+**Setting up environment in container**
+
+.. code-block::
+
+	# Cloning repos
+	$ curl "https://storage.googleapis.com/git-repo-downloads/repo" > repo
+	$ chmod a+x repo
+
+	$ ./repo init -u https://github.com/under-view/meta-udoo-bolt -b master -m sources.xml
+	$ ./repo sync
+
+**Building the SDK**
+
+.. code-block::
+
+	$ setup-oe-env emmc
+
+	# Emmc wic may be built standalone
+	$ bitbake underview-devel
+
+	# SDK may be found in
+	tmp/deploy/sdk as a .sh file
 
 Meson
 ~~~~~
@@ -174,6 +189,7 @@ Build Docs
 
 	$ ninja docs -C build
 
+.. _meta-udoo-bolt: https://github.com/under-view/meta-udoo-bolt
 .. _ubuild-depends: https://github.com/under-view/ubuild-depends
 .. _ubuild-depends (dependencies): https://github.com/under-view/ubuild-depends#dependencies
 .. _ubuild-depends (releases): https://github.com/under-view/ubuild-depends/releases
