@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'libudo'
-copyright = '2024-2026, Underview LLC'
+copyright = '2023-2027, Underview'
 author = 'Underview LLC'
 release = '1.0.2'
 
