@@ -14,7 +14,7 @@ Yocto Project SDK
 
 **Creating Docker Container**
 
-.. code-block::
+.. code-block:: bash
 
 	$ git clone https://github.com/under-view/ubuild-docker-images.git
 
@@ -42,7 +42,7 @@ Yocto Project SDK
 
 **Setting up environment in container**
 
-.. code-block::
+.. code-block:: bash
 
 	# Cloning repos
 	$ curl "https://storage.googleapis.com/git-repo-downloads/repo" > repo
@@ -53,7 +53,7 @@ Yocto Project SDK
 
 **Building the SDK**
 
-.. code-block::
+.. code-block:: bash
 
 	$ setup-oe-env emmc
 
@@ -96,12 +96,12 @@ All options/features are disabled by default.
 Build/Install (Normal)
 ======================
 
-.. code-block::
+.. code-block:: bash
 
 	$ meson setup [options] build
 	$ ninja install -C build
 
-.. code-block::
+.. code-block:: bash
 
 	$ meson setup \
 		-Dtests="true" \
@@ -124,7 +124,7 @@ Build/Install (Normal)
 Build/Install (SDK)
 ===================
 
-.. code-block::
+.. code-block:: bash
 
 	# Yocto Project SDK Builds
 	$ meson setup \
@@ -134,7 +134,7 @@ Build/Install (SDK)
 		build
 	$ ninja install -C build
 
-.. code-block::
+.. code-block:: bash
 
 	$ meson setup \
 		--prefix="${SDKTARGETSYSROOT}/usr" \
@@ -169,7 +169,7 @@ Include
 
 	executable('exe', 'src/main.c', dependencies : udo_dep)
 
-.. code-block::
+.. code-block:: c
 	:linenos:
 
 	#include <udo/udo.h>
@@ -191,7 +191,7 @@ Dependencies
 Build Docs
 ==========
 
-.. code-block::
+.. code-block:: bash
 
 	$ git clone https://github.com/under-view/libudo.git
 	$ cd libudo
