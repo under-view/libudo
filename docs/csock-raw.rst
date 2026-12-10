@@ -269,8 +269,6 @@ udo_csock_raw_get_sizeof
 		| **on success:** sizeof(``struct`` :c:struct:`udo_csock_raw`)
 		| **on failure:** sizeof(``struct`` :c:struct:`udo_csock_raw`)
 
-=========================================================================================================================================
-
 .. _calloc(3): https://www.man7.org/linux/man-pages/man3/malloc.3.html
 .. _free(3): https://www.man7.org/linux/man-pages/man3/free.3.html
 .. _send(2): https://www.man7.org/linux/man-pages/man2/send.2.html

@@ -467,7 +467,5 @@ UDO_CPU_RELAX
 |
 | **NOTE:** Shamefully stolen from `cpu_relax.h`_.
 
-=========================================================================================================================================
-
 .. _alloca(3): https://man7.org/linux/man-pages/man3/alloca.3.html
 .. _cpu_relax.h: https://github.com/googlearchive/android-audio-high-performance/blob/master/SimpleSynth/app/src/main/cpp/cpu_relax.h

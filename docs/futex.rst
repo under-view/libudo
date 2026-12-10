@@ -304,8 +304,6 @@ udo_futex_destroy
 		* - size
 		  - Size of shared memory block.
 
-=========================================================================================================================================
-
 .. _EINTR: https://man7.org/linux/man-pages/man3/errno.3.html
 .. _fork(): https://man7.org/linux/man-pages/man2/fork.2.html
 .. _pthread_create(): https://man7.org/linux/man-pages/man3/pthread_create.3.html
