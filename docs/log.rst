@@ -361,7 +361,7 @@ udo_log
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log(log_type, fmt, ...) \
 			udo_log_time(log_type, "[%s:%d] " fmt, __FILE_NAME__, __LINE__, ##__VA_ARGS__)
@@ -381,7 +381,7 @@ udo_log_success
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_success(fmt, ...) \
 			udo_log_time(UDO_LOG_SUCCESS, "[%s:%d] " fmt, __FILE_NAME__, __LINE__, ##__VA_ARGS__)
@@ -401,7 +401,7 @@ udo_log_info
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_info(fmt, ...) \
 			udo_log_time(UDO_LOG_INFO, "[%s:%d] " fmt, __FILE_NAME__, __LINE__, ##__VA_ARGS__)
@@ -421,7 +421,7 @@ udo_log_warning
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_warning(fmt, ...) \
 			udo_log_time(UDO_LOG_WARNING, "[%s:%d] " fmt, __FILE_NAME__, __LINE__, ##__VA_ARGS__)
@@ -441,7 +441,7 @@ udo_log_error
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_error(fmt, ...) \
 			udo_log_time(UDO_LOG_ERROR, "[%s:%d] " fmt, __FILE_NAME__, __LINE__, ##__VA_ARGS__)
@@ -461,7 +461,7 @@ udo_log_print
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_print(log_type, fmt, ...) \
 			udo_log_notime(log_type, fmt, ##__VA_ARGS__)
@@ -481,7 +481,7 @@ udo_log_print_success
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_print(fmt, ...) \
 			udo_log_notime(UDO_LOG_SUCCESS, fmt, ##__VA_ARGS__)
@@ -501,7 +501,7 @@ udo_log_print_info
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_print(fmt, ...) \
 			udo_log_notime(UDO_LOG_INFO, fmt, ##__VA_ARGS__)
@@ -521,7 +521,7 @@ udo_log_print_warning
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_print(fmt, ...) \
 			udo_log_notime(UDO_LOG_WARNING, fmt, ##__VA_ARGS__)
@@ -541,7 +541,7 @@ udo_log_print_error
 | Caller may change the open file in which logs are printed to via
 | a call to :c:func:`udo_log_set_write_fd`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_print(fmt, ...) \
 			udo_log_notime(UDO_LOG_ERROR, fmt, ##__VA_ARGS__)
@@ -559,7 +559,7 @@ udo_log_set_error
 | Sets ``struct`` :c:struct:`udo_log_error_struct` to later be called by
 | :c:func:`udo_log_get_error` and :c:func:`udo_log_get_error_code`.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_log_set_error(ptr, code, fmt, ...) \
 			udo_log_set_error_struct(ptr, code, "[%s:%d] " fmt, __FILE_NAME__, __LINE__, ##__VA_ARGS__)

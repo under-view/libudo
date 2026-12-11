@@ -59,7 +59,7 @@ UDO_API
 | Used to prevent C++ name mangling when
 | using library in a C++ software package.
 
-	.. code-block::
+	.. code-block:: c
 
 		/* Prevent c++ name mangling */
 		#ifdef __cplusplus
@@ -80,7 +80,7 @@ UDO_UNUSED
 | to be unused and instructs compiler to not issue
 | a warning on the variable.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_UNUSED __attribute__((unused))
 
@@ -99,7 +99,7 @@ UDO_INLINE
    | function with external linkage.
 3. | Ignore inlining limits. Use `alloca(3)`_ to inline.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_INLINE inline __attribute__((always_inline))
 
@@ -119,7 +119,7 @@ UDO_STATIC_INLINE
 | Any function declared with static keyword will
 | be visible only to the source file it's declared in.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_STATIC_INLINE static inline __attribute__((always_inline))
 
@@ -134,7 +134,7 @@ UDO_DIR_NAME_MAX
 | Amount of character ext file system
 | support for directory paths.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_DIR_NAME_MAX (1<<12)
 
@@ -147,7 +147,7 @@ UDO_FILE_NAME_MAX
 | Amount of character ext file system
 | support for a given file name.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_FILE_NAME_MAX (1<<8)
 
@@ -161,7 +161,7 @@ UDO_FILE_PATH_MAX
 | supports when specifying a path and
 | file.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_FILE_PATH_MAX (UDO_DIR_NAME_MAX + UDO_FILE_NAME_MAX)
 
@@ -183,7 +183,7 @@ UDO_STRINGIFY
 		* - m
 		  - | Must pass object-like macro.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_STR(m) #m
 		#define UDO_STRINGIFY(m) UDO_STR(m)
@@ -208,7 +208,7 @@ UDO_MAX
 		* - b
 		  - | Must pass an integer value.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_MAX(a,b) \
 			({ typeof (a) _a = (a); \
@@ -233,7 +233,7 @@ UDO_MIN
 		* - b
 		  - | Must pass an integer value.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_MIN(a,b) \
 			({ typeof (a) _a = (a); \
@@ -261,7 +261,7 @@ UDO_ARRAY_SIZE
 		* - a
 		  - | Must pass an array variable.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_ARRAY_SIZE(a) \
 			(sizeof(a) / sizeof(*a))
@@ -287,7 +287,7 @@ UDO_BYTE_ALIGN
 		* - power_two_align
 		  - | Power of ``2`` number to align ``bytes`` to.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_BYTE_ALIGN(bytes, power_two_align) \
 			((bytes+(power_two_align-1))&~(power_two_align-1))
@@ -305,7 +305,7 @@ UDO_PAGE_SIZE
 
 | Defines typical page size.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_PAGE_SIZE (1<<12)
 
@@ -326,7 +326,7 @@ UDO_PAGE_GET
 		* - ptr
 		  - | Address caller wants to find page of.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_PAGE_GET(ptr) \
 			((void*)((uintptr_t)ptr & ~(UDO_PAGE_SIZE-1)))
@@ -353,7 +353,7 @@ UDO_STRTOU
 		* - str
 		  - | Pointer to string to hash.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_STRTOU(str) \
 			__extension__ \
@@ -401,7 +401,7 @@ UDO_STRTOU_UTOC
 		    | of the last character hashed in caller
 		    | passed string ``str``.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_STRTOU_UTOC(str, c, ci) \
 			__extension__ \
@@ -439,7 +439,7 @@ UDO_ATOMIC_DEF
 		* - type
     		  - | Data type of the atomic type.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define UDO_ATOMIC_DEF(name, type) \
 			typedef _Atomic __typeof__(type) name;

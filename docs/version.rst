@@ -44,7 +44,7 @@ udo_version_get
 
 | Returns version of library in C string format.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_version_get() \
 			UDO_STRINGIFY(UDO_VERSION_MAJOR) "." \
@@ -62,7 +62,7 @@ udo_version_get_major
 
 | Returns library version major in integer format.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_version_get_major() UDO_VERSION_MAJOR
 
@@ -77,7 +77,7 @@ udo_version_get_minor
 
 | Returns library version minor in integer format.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_version_get_minor() UDO_VERSION_MINOR
 
@@ -92,7 +92,7 @@ udo_version_get_patch
 
 | Returns library version patch in integer format.
 
-	.. code-block::
+	.. code-block:: c
 
 		#define udo_version_get_patch() UDO_VERSION_MINOR
 
