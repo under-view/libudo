@@ -8,9 +8,15 @@ Dependencies
 
 For better dependency version control underview builds all packages required from source.
 
-=================
-Yocto Project SDK
-=================
+=========================
+Acquire Yocto Project SDK
+=========================
+
+Pre-built SDK may be found in `libudo releases`_.
+
+=======================
+Build Yocto Project SDK
+=======================
 
 **Creating Docker Container**
 
@@ -220,3 +226,4 @@ Build Docs
 .. _ubuild-depends (dependencies): https://github.com/under-view/ubuild-depends#dependencies
 .. _ubuild-depends (releases): https://github.com/under-view/ubuild-depends/releases
 .. _The C Domain: https://www.sphinx-doc.org/en/master/usage/restructuredtext/domains.html#the-c-domain
+.. _libudo releases: https://github.com/under-view/libudo/releases
