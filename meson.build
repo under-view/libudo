@@ -92,30 +92,18 @@ if get_option('docs')
   doxygen = find_program('doxygen', required: true)
   sphinx = find_program('sphinx-build-5', 'sphinx-build', required: true)
 
-  if doxygen.found()
-    doxygen_str = ''''EOF'
-PROJECT_NAME   = @0@
-INPUT          = src include
-RECURSIVE      = NO
-GENERATE_HTML  = NO
-GENERATE_LATEX = NO
-GENERATE_XML   = YES
-XML_OUTPUT     = @1@/docs-xml
-EOF'''.format(project_name, build_root_dir)
+  subdir('docs')
 
+  if doxygen.found() and sphinx.found()
     docs_doxygen = custom_target('docs-doxygen',
-                                 command: [doxygen, '-', '<<', doxygen_str],
-                                 input: [], output: 'docs-xml', install: false,
-                                 install_dir: '', build_by_default: false,
-                                 build_always_stale: true)
-  endif
+                                 command: [doxygen, '@INPUT@'],
+                                 input: [conf_doxy], output: 'xml',
+                                 install: false, install_dir: '',
+                                 build_by_default: false, build_always_stale: true)
 
-  if sphinx.found()
-    subdir('docs')
     custom_target('docs',
-                  input: docs_doxygen,
                   command: [sphinx, '-W', '-b', 'html', docs_dir, '@OUTPUT@'],
-                  input: docs_src, output: 'docs', install: false, install_dir: '',
-                  build_by_default: false, build_always_stale: true)
+                  input: [docs_src, docs_doxygen], output: 'docs', install: false,
+                  install_dir: '', build_by_default: false, build_always_stale: true)
   endif
 endif
