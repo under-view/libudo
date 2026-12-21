@@ -92,18 +92,11 @@ if get_option('docs')
   doxygen = find_program('doxygen', required: true)
   sphinx = find_program('sphinx-build-5', 'sphinx-build', required: true)
 
-  subdir('docs')
-
   if doxygen.found() and sphinx.found()
-    docs_doxygen = custom_target('docs-doxygen',
-                                 command: [doxygen, '@INPUT@'],
-                                 input: [conf_doxy], output: 'xml',
-                                 install: false, install_dir: '',
-                                 build_by_default: false, build_always_stale: true)
-
+    subdir('docs')
     custom_target('docs',
                   command: [sphinx, '-W', '-b', 'html', docs_dir, '@OUTPUT@'],
-                  input: [docs_src, docs_doxygen], output: 'docs', install: false,
+                  input: docs_src, output: 'docs', install: false,
                   install_dir: '', build_by_default: false, build_always_stale: true)
   endif
 endif
