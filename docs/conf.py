@@ -14,10 +14,14 @@ copyright = '2023-2027, Underview'
 author = 'Underview LLC'
 release = '1.0.4'
 
+doxygen_xml_path = ''
+
 # -- Generate Doxygen XML automatically on build (useful for ReadTheDocs / CI) --------
 def gen_doxygen_xml(app):
     doxyfile_input = Path('%s/Doxyfile.in' % (app.srcdir))
     doxyfile_output = Path('%s/Doxyfile' % (app.outdir))
+
+    doxygen_xml_path = str(app.outdir) + '/xml'
 
     replace_values = {
         "@PROJECT_NAME@" : '%s' % (project),
@@ -73,6 +77,13 @@ exclude_patterns = []
 
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = None
+
+# -- Integrate Doxygen XML file -------------------------------------------------
+breathe_projects = {
+    f'{project}': doxygen_xml_path
+}
+
+breathe_default_project = f'{project}'
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
