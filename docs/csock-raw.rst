@@ -58,31 +58,8 @@ Kernel Modules
 udo_csock_raw (private)
 =======================
 
-| Structure defining UDO CAN Socket Raw context.
-
-.. c:struct:: udo_csock_raw
-
-	.. c:member::
-		struct udo_log_error_struct err;
-		uint8_t                     free;
-		int                         fd;
-		char                        iface[IFNAMSIZ];
-
-	:c:member:`err`
-		| Stores information about the error that occured
-		| for the given context and may later be retrieved
-		| by caller.
-
-	:c:member:`free`
-		| If structure allocated with `calloc(3)`_ member will be
-		| set to true. So that the api knows to call `free(3)`_ when
-		| destroying the context.
-
-	:c:member:`fd`
-		| File descriptor to the open CAN socket
-
-	:c:member:`iface`
-		| Textual CAN interface name in string format to `bind(2)`_ to.
+.. doxygenstruct:: udo_csock_raw
+	:members:
 
 =========================================================================================================================================
 
@@ -90,17 +67,8 @@ udo_csock_raw (private)
 udo_csock_raw_create_info
 =========================
 
-| Structure passed to :c:func:`udo_csock_raw_create`
-| used to define how to create the CAN socket.
-
-.. c:struct:: udo_csock_raw_create_info
-
-	.. c:member::
-		const char *iface;
-
-	:c:member:`iface`
-		| Must pass textual CAN interface
-    		| name in string format.
+.. doxygenstruct:: udo_csock_raw_create_info
+	:members:
 
 ====================
 udo_csock_raw_create

@@ -30,20 +30,21 @@
 #include <linux/can.h>
 
 /*
- * Stores information about the udo_csock_raw context.
+ * @brief Stores information about the udo_csock_raw context.
  */
 struct udo_csock_raw;
 
 
-/*
- * @brief Structure passed to udo_csock_raw_create(3)
+/**
+ * @brief Structure passed to udo_csock_raw_create()
  *        used to define how to create the CAN socket.
- *
- * @member iface - Must pass textual CAN interface
- *                 name in string format.
  */
 struct udo_csock_raw_create_info
 {
+	/**
+	 * @brief Must pass textual CAN interface
+	 *        name in string format.
+	 */
 	const char *iface;
 };
 
