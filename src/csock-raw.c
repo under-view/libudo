@@ -42,24 +42,36 @@
 
 #include "csock-raw.h"
 
-/*
+/**
  * @brief Structure defining UDO CAN Socket Raw context.
  *
- * @member err   - Stores information about the error that occured
- *                 for the given context and may later be retrieved
- *                 by caller.
- * @member free  - If structure allocated with calloc(3) member will be
- *                 set to true. So that the api knows to call free(3) when
- *                 destroying the context.
- * @member fd    - File descriptor to the open CAN socket.
- * @member iface - Textual CAN interface name in string format to bind(2) to.
  */
 struct udo_csock_raw
 {
+	/**
+	 * @brief Stores information about the error that occured
+	 *        for the given context and may later be retrieved
+	 *        by caller.
+	 */
 	struct udo_log_error_struct err;
-	uint8_t                     free;
-	int                         fd;
-	char                        iface[IFNAMSIZ];
+
+	/**
+	 * @brief If structure allocated with calloc(3) member will be
+	 *        set to true. So that the api knows to call free(3) when
+	 *        destroying the context.
+	 */
+	uint8_t free;
+
+ 	/**
+	 * @brief File descriptor to the open CAN socket.
+	 */
+	int fd;
+
+	/**
+	 * @brief Textual CAN interface name in string
+	 *        format to bind(2) to.
+	 */
+	char iface[IFNAMSIZ];
 };
 
 
