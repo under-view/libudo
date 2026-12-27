@@ -49,22 +49,22 @@ struct udo_csock_raw_create_info
 };
 
 
-/*
+/**
  * @brief Creates a socket that may be utilized
- *        for sending & receiving CAN frames. On
- *        a caller specified CAN interface.
+ *        for sending & receiving CAN frames.
+ *        On a caller specified CAN interface.
  *
- * @param csock      - May be NULL or a pointer to a struct udo_csock_raw.
- *                     If NULL memory will be allocated and return to
- *                     caller. If not NULL address passed will be used
- *                     to store the newly created struct udo_csock_raw
- *                     context.
- * @param csock_info - Implementation uses a pointer to a
- *                     struct udo_csock_raw_create_info.
+ * @param csock May be NULL or a pointer to a struct udo_csock_raw\n
+ *              If NULL memory will be allocated and return to\n
+ *              caller. If not NULL address passed will be used\n
+ *              to store the newly created struct udo_csock_raw\n
+ *              context.
  *
- * @returns
- *	on success: Pointer to a struct udo_csock_raw
- *	on failure: NULL
+ * @param csock_info Implementation uses a pointer to a\n
+ *                   struct udo_csock_raw_create_info.
+ *
+ * @retval success: Pointer to a struct udo_csock_raw
+ * @retval failure: NULL
  */
 UDO_API
 struct udo_csock_raw *

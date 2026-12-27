@@ -74,30 +74,7 @@ udo_csock_raw_create_info
 udo_csock_raw_create
 ====================
 
-.. c:function:: struct udo_csock_raw *udo_csock_raw_create(struct udo_csock_raw *csock, const void *csock_info);
-
-| Creates a socket that may be utilized
-| for sending & receiving CAN frames. On
-| a caller specified CAN interface.
-
-	.. list-table::
-		:header-rows: 1
-
-		* - Param
-	          - Decription
-		* - csock
-		  - | May be ``NULL`` or a pointer to a ``struct`` :c:struct:`udo_csock_raw`.
-		    | If ``NULL`` memory will be allocated and return to
-		    | caller. If not ``NULL`` address passed will be used
-		    | to store the newly created ``struct`` :c:struct:`udo_csock_raw`
-		    | context.
-		* - csock_info
-		  - | Implementation uses a pointer to a
-		    | ``struct`` :c:struct:`udo_csock_raw_create_info`.
-
-	Returns:
-		| **on success:** Pointer to a ``struct`` :c:struct:`udo_csock_raw`
-		| **on failure:** ``NULL``
+.. doxygenfunction:: udo_csock_raw_create
 
 =========================================================================================================================================
 
