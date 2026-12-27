@@ -10,3 +10,36 @@
 	.wy-nav-content{ max-width: none; }
 
 }
+
+body,
+div.document,
+div.bodywrapper,
+div.body,
+.wy-nav-content-wrap,
+.wy-nav-content {
+	background-color: #121212 !important;
+	color: #e0e0e0 !important;
+}
+
+.wy-nav-side,
+div.highlight {
+	background: #2D2A2A69;
+	color: #F8F8F2;
+}
+
+h1, h2, h3, h4, h5, h6,
+a, p.caption {
+	color: #B67736 !important;
+}
+
+a:hover {
+	color: #ee652b !important;
+}
+
+.rst-content div[class^=highlight],
+.rst-content pre.literal-block {
+	margin: 1em 0;
+	border: 10px solid transparent;
+	border-radius: 25px;
+	background-clip: padding-box;
+}
