@@ -27,6 +27,54 @@ div.highlight {
 	color: #F8F8F2;
 }
 
+.wy-nav-content {
+	background: #232323;
+}
+
+.wy-menu-vertical li.current {
+	background: #232323;
+}
+
+.wy-menu-vertical li.on a,
+.wy-menu-vertical li.current>a {
+	color: #404040;
+	background: #00375b;
+	border-color: transparent !important;
+}
+
+.wy-menu-vertical li.current ul {
+	display: block;
+	border-color: transparent !important;
+}
+
+.wy-menu-vertical li.current a {
+	color: #f8f8f8;
+	border-color: transparent;
+}
+
+.wy-menu-vertical li.current a:hover {
+	background: #444;
+}
+
+.wy-menu-vertical li.current > a button.toctree-expand {
+	color: #fff;
+}
+
+.wy-side-nav-search,
+.wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a {
+	background: #00375b;
+}
+
+.wy-menu-vertical li.toctree-l2.current > a:hover,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a:hover,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a:hover {
+	color: inherit;
+	background-color: inherit;
+	background: #444;
+}
+
 h1, h2, h3, h4, h5, h6,
 a, p.caption {
 	color: #B67736 !important;
