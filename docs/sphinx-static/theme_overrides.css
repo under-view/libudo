@@ -27,10 +27,7 @@ div.highlight {
 	color: #F8F8F2;
 }
 
-.wy-nav-content {
-	background: #232323;
-}
-
+.wy-nav-content,
 .wy-menu-vertical li.current {
 	background: #232323;
 }
@@ -90,4 +87,28 @@ a:hover {
 	border: 10px solid transparent;
 	border-radius: 25px;
 	background-clip: padding-box;
+}
+
+/* Table caption */
+.rst-content table.docutils caption {
+	color: #fff;
+}
+
+/* Header row styling */
+table.docutils thead th {
+	background-color: #B67736;
+	color: #fff;
+	font-weight: 600;
+	text-align: left;
+	padding: 10px 14px;
+	border-bottom: 2px solid #d0d7de;
+}
+
+/* Alternating row striping */
+table.docutils tbody tr:nth-child(even) {
+	background-color: #B67736;
+}
+
+.rst-content table.docutils:not(.field-list) tr:nth-child(odd) td {
+	background-color: #00375b;
 }
