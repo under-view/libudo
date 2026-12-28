@@ -11,6 +11,37 @@
 
 }
 
+@media (prefers-color-scheme: dark) {
+	.rst-content dl:not(.docutils) dt,
+	.function dt {
+		background-color: #232323 !important;
+		border-top: 3px solid #00375b !important;
+		border-left: 3px solid #00375b !important;
+		color: #fff !important;
+		width: fit-content;
+		white-space: nowrap;
+	}
+
+	.rst-content .descname,
+	.rst-content .descclassname {
+		background-color: transparent !important;
+		color: #B67736 !important;
+	}
+
+	.rst-content .sig-param {
+		color: #ffb86c !important;
+	}
+
+	.rst-content code {
+		border: none;
+		background: #232323;
+	}
+
+	.rst-content code.xref {
+		color: #fff;
+	}
+}
+
 body,
 div.document,
 div.bodywrapper,
