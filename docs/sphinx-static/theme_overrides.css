@@ -137,7 +137,7 @@ table.docutils thead th {
 
 /* Alternating row striping */
 table.docutils tbody tr:nth-child(even) {
-	background-color: #B67736;
+	background-color: #232323;
 }
 
 .rst-content table.docutils:not(.field-list) tr:nth-child(odd) td {
