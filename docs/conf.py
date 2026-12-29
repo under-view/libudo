@@ -19,8 +19,10 @@ sys.path.insert(0, str(ext_dir))
 
 def setup(app):
     from gen_doxygen import gen_doxygen_xml
+    from func_param_to_table import convert_params_to_table
 
     app.connect("builder-inited", gen_doxygen_xml)
+    app.connect("doctree-resolved", convert_params_to_table)
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
