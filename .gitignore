@@ -56,3 +56,6 @@ dkms.conf
 
 # GDB Init file
 *.gdb*
+
+# Ignore python module output
+__pycache__
