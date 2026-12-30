@@ -6,13 +6,16 @@ def gen_doxygen_xml(app):
 
     project = app.config.project
 
-    src_folder = Path(app.srcdir).resolve().parent
-    doxyfile_input = Path('%s/Doxyfile.in' % (app.srcdir))
+    for path in Path(app.srcdir).rglob('Doxyfile.in'):
+        if path.is_file():
+            doxyfile_input = path
+            break
+
     doxyfile_output = Path('%s/Doxyfile' % (app.outdir))
 
     replace_values = {
         "@PROJECT_NAME@" : f'{project}',
-        "@PROJECT_ROOT@" : f'{src_folder}',
+        "@PROJECT_ROOT@" : f'{app.srcdir}',
         "@OUTPUT_DIRECTORY@" : f'{app.outdir}',
     }
 
