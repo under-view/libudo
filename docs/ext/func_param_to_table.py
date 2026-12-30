@@ -7,6 +7,7 @@
 import sys
 import logging
 from docutils import nodes
+from docutils.transforms import Transform
 
 def convert_params_to_table(app, doctree, docname):
     """Finds Breathe parameter field_lists and converts them into a 2-column docutils table."""
@@ -138,3 +139,24 @@ def _gen_item_list(field_body, param_items):
 
             _remove_breathe_separator(desc_container)
             param_items.append((param_name, desc_container.children))
+
+class SplitFieldLists(Transform):
+    # Run before HTML writer (priority around 800-900)
+    default_priority = 850
+
+    def apply(self):
+        # Iterate over a copy of field_list nodes to safely modify the tree
+        for node in list(self.document.findall(nodes.field_list)):
+            if len(node.children) <= 1:
+                continue
+
+            new_lists = []
+            for field in list(node.children):
+                # Create a new field_list for each individual field
+                single_fl = nodes.field_list()
+                single_fl['classes'].extend(node['classes'])
+                single_fl.append(field)
+                new_lists.append(single_fl)
+
+            # Replace the original grouped field_list with the individual ones
+            node.replace_self(new_lists)
