@@ -26,18 +26,23 @@ def convert_params_to_table(app, doctree, docname):
             continue
 
         # Breathe renders @param blocks under "Parameters"
-        if field_name.astext().strip() in ("Parameters", "Return values", "Returns"):
+        field_name_text = field_name.astext().strip()
+        if field_name_text in ("Parameters", "Return values", "Returns"):
             _gen_item_list(field_body, param_items)
 
             if param_items:
-                table = _build_parameter_table(param_items)
+                table = _build_parameter_table(param_items, field_name_text)
                 field.remove(field_name)
                 field_body.replace_self(table)
                 logging.info(field.pformat())
                 param_items = []
 
-def _build_parameter_table(param_items):
+def _build_parameter_table(param_items, field_name_text):
     """Helper to construct a valid docutils table node from (name, description_nodes) tuples."""
+
+    table_headers = ["Returns", ""]
+    if field_name_text == "Parameters":
+        table_headers = ["Param", "Description"]
 
     field_body = nodes.field_body()
 
@@ -57,7 +62,7 @@ def _build_parameter_table(param_items):
     header_row = nodes.row()
 
     # Adds Param and Description table header
-    for header_text in ["Param", "Description"]:
+    for header_text in table_headers:
         entry = nodes.entry()
         entry += nodes.paragraph(text=header_text)
         header_row += entry
