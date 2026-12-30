@@ -94,7 +94,7 @@ if get_option('docs')
   if doxygen.found() and sphinx.found()
     subdir('docs')
     custom_target('docs',
-                  command: [sphinx, '-W', '-b', 'html', '-c', docs_dir, src_root_dir, '@OUTPUT@'],
+                  command: [sphinx, '-W', '-b', 'html', docs_dir, '@OUTPUT@'],
                   input: docs_src, output: 'docs', install: false,
                   install_dir: '', build_by_default: false, build_always_stale: true)
   endif
