@@ -39,7 +39,11 @@ def convert_params_to_table(app, doctree, docname):
 def _build_parameter_table(param_items):
     """Helper to construct a valid docutils table node from (name, description_nodes) tuples."""
 
+    field_body = nodes.field_body()
+
     table = nodes.table()
+    field_body += table
+
     tgroup = nodes.tgroup(cols=2)
     table += tgroup
 
@@ -83,7 +87,7 @@ def _build_parameter_table(param_items):
 
         tbody += row
 
-    return table
+    return field_body
 
 # Clean up Breathe's default " – " or " - "
 # separator at the start of the description
