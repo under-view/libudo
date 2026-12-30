@@ -26,61 +26,15 @@ def convert_params_to_table(app, doctree, docname):
             continue
 
         # Breathe renders @param blocks under "Parameters"
-        if field_name.astext().strip() == "Parameters":
-            # Breathe renders @param tags as a bullet_list inside the field_body
-            bullet_list = field_body.next_node(nodes.bullet_list)
-            for list_item in bullet_list.findall(nodes.list_item, include_self=False):
-                # Extract parameter name
-                # (usually wrapped in strong, literal, or title_reference)
-                name_node = (
-                    list_item.next_node(nodes.strong)
-                    or list_item.next_node(nodes.literal)
-                    or list_item.next_node(nodes.title_reference)
-                )
+        if field_name.astext().strip() in ("Parameters", "Return values", "Returns"):
+            _gen_item_list(field_body, param_items)
 
-                # Deepcopy the list_item to extract description
-                # nodes without mutating the original
-                desc_container = list_item.deepcopy()
-
-                if name_node:
-                    param_name = name_node.astext().strip()
-
-                    desc_node = (
-                        desc_container.next_node(nodes.strong)
-                        or desc_container.next_node(nodes.literal)
-                        or desc_container.next_node(nodes.title_reference)
-                    )
-
-                    # Function
-                    # Original: @param name description
-                    # Removes : name
-                    # Final   : @param description
-                    if desc_node and desc_node.parent:
-                        desc_node.parent.remove(desc_node)
-
-                    _remove_breathe_separator(desc_container)
-                    param_items.append((param_name, desc_container.children))
-
-        # Breathe renders @retval blocks under "Return values" (or "Returns")
-        if field_name.astext().strip() in ("Return values", "Returns"):
-            # Multiple @retval tags are typically collapsed into a bullet_list
-            bullet_list = field_body.next_node(nodes.bullet_list)
-            if bullet_list:
-                for list_item in bullet_list.findall(nodes.list_item):
-                    # Each list_item holds the return value expression and description
-                    retval_text = list_item.astext()
-                    logging.info(f"[{docname}.rst] Found @retval: {retval_text}")
-            else:
-                # Fallback if rendered directly as paragraphs
-                logging.info(f"[{docname}.rst] Found @retval block: {field_body.astext()}")
-
-        # Only replace the field if we successfully extracted parameters
-        if param_items:
-            table = _build_parameter_table(param_items)
-            field.remove(field_name)
-            field_body.replace_self(table)
-            logging.info(field.pformat())
-            param_items = []
+            if param_items:
+                table = _build_parameter_table(param_items)
+                field.remove(field_name)
+                field_body.replace_self(table)
+                logging.info(field.pformat())
+                param_items = []
 
 def _build_parameter_table(param_items):
     """Helper to construct a valid docutils table node from (name, description_nodes) tuples."""
@@ -140,3 +94,38 @@ def _remove_breathe_separator(desc_container):
         if isinstance(first_child, nodes.Text):
             cleaned_text = first_child.astext().lstrip(" –—-:")
             first_para.replace(first_child, nodes.Text(cleaned_text))
+
+def _gen_item_list(field_body, param_items):
+    # Breathe renders @param tags as a bullet_list inside the field_body
+    bullet_list = field_body.next_node(nodes.bullet_list)
+    for list_item in bullet_list.findall(nodes.list_item, include_self=False):
+        # Extract parameter name
+        # (usually wrapped in strong, literal, or title_reference)
+        name_node = (
+            list_item.next_node(nodes.strong)
+            or list_item.next_node(nodes.literal)
+            or list_item.next_node(nodes.title_reference)
+        )
+
+        # Deepcopy the list_item to extract description
+        # nodes without mutating the original
+        desc_container = list_item.deepcopy()
+
+        if name_node:
+            param_name = name_node.astext().strip()
+
+            desc_node = (
+                desc_container.next_node(nodes.strong)
+                or desc_container.next_node(nodes.literal)
+                or desc_container.next_node(nodes.title_reference)
+            )
+
+            # Function
+            # Original: @param|@retval name description
+            # Removes : name
+            # Final   : @param|@retval description
+            if desc_node and desc_node.parent:
+                desc_node.parent.remove(desc_node)
+
+            _remove_breathe_separator(desc_container)
+            param_items.append((param_name, desc_container.children))
