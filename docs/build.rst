@@ -221,6 +221,17 @@ Build Docs
 
 	$ ninja docs -C build
 
+=============
+Run Docs Test
+=============
+
+.. code-block:: bash
+
+	$ git clone https://github.com/under-view/libudo.git
+	$ cd libudo
+
+	$ pytest --log-cli-level=INFO
+
 .. _meta-udoo-bolt: https://github.com/under-view/meta-udoo-bolt
 .. _ubuild-depends: https://github.com/under-view/ubuild-depends
 .. _ubuild-depends (dependencies): https://github.com/under-view/ubuild-depends#dependencies
