@@ -5,6 +5,12 @@ def gen_doxygen_xml(app):
     from pathlib import Path
 
     project = app.config.project
+    project_root = app.srcdir
+
+    # Bit of a hack to get arround
+    # pytest and sphinx-build.
+    if 'docs' in app.srcdir:
+        project_root = app.srcdir.parent
 
     for path in Path(app.srcdir).rglob('Doxyfile.in'):
         if path.is_file():
@@ -15,7 +21,7 @@ def gen_doxygen_xml(app):
 
     replace_values = {
         "@PROJECT_NAME@" : f'{project}',
-        "@PROJECT_ROOT@" : f'{app.srcdir}',
+        "@PROJECT_ROOT@" : f'{project_root}',
         "@OUTPUT_DIRECTORY@" : f'{app.outdir}',
     }
 
