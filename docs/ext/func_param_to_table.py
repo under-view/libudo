@@ -58,15 +58,7 @@ def convert_params_to_table(app, doctree, docname):
                     if desc_node and desc_node.parent:
                         desc_node.parent.remove(desc_node)
 
-                    # Clean up Breathe's default " – " or " - "
-                    # separator at the start of the description
-                    first_para = desc_container.next_node(nodes.paragraph)
-                    if first_para and len(first_para.children) > 0:
-                        first_child = first_para.children[0]
-                        if isinstance(first_child, nodes.Text):
-                            cleaned_text = first_child.astext().lstrip(" –—-:")
-                            first_para.replace(first_child, nodes.Text(cleaned_text))
-
+                    _remove_breathe_separator(desc_container)
                     param_items.append((param_name, desc_container.children))
 
         # Breathe renders @retval blocks under "Return values" (or "Returns")
@@ -138,3 +130,13 @@ def _build_parameter_table(param_items):
         tbody += row
 
     return table
+
+# Clean up Breathe's default " – " or " - "
+# separator at the start of the description
+def _remove_breathe_separator(desc_container):
+    first_para = desc_container.next_node(nodes.paragraph)
+    if first_para and len(first_para.children) > 0:
+        first_child = first_para.children[0]
+        if isinstance(first_child, nodes.Text):
+            cleaned_text = first_child.astext().lstrip(" –—-:")
+            first_para.replace(first_child, nodes.Text(cleaned_text))
